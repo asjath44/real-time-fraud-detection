@@ -17,6 +17,25 @@ API key**.
 
 ![Architecture](reports/figures/architecture.svg)
 
+## 🌏 Regional real-world use cases
+
+Designed for payment providers in **India, Sri Lanka and the Middle East**,
+for example:
+
+- **India:** UPI and card payments, where high transaction volume needs a
+  fast approve / review / block decision with explainable risk factors.
+- **Sri Lanka:** card and online-banking fraud checks for banks and
+  payment gateways, tuned so good customers are rarely blocked.
+- **Middle East:** remittance and cross-border transfers, where amount,
+  corridor and velocity patterns differ from domestic payments.
+
+**Adaptation notes:** all transactions here are synthetic. A real deployment
+would train on the provider's own labelled transactions (INR/LKR/AED/SAR
+amounts, local merchant categories, festival-season volume spikes such as
+Diwali, Ramadan/Eid and Sinhala/Tamil New Year), recalibrate thresholds to
+local review-team capacity and loss costs, and meet local payment-data and
+data-residency requirements. No real regional data was used in this project.
+
 ## ✨ What it does
 
 - ⚡ **Real-time scoring** — single transaction in, risk score + decision +
