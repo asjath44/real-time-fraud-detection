@@ -1,0 +1,10 @@
+# Core ML + API (pinned to tested major ranges)
+numpy>=1.26,<3
+pandas>=2.2,<4
+scikit-learn>=1.5,<2
+joblib>=1.4
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+streamlit>=1.35
+matplotlib>=3.8
