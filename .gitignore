@@ -4,3 +4,4 @@ __pycache__/
 storage/*.csv
 storage/*.jsonl
 .pytest_cache/
+storage/*.arff
