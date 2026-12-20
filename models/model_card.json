@@ -48,5 +48,14 @@
   },
   "data_seed": 42,
   "trained_at_utc": "2026-12-20T03:44:06.438526+00:00",
-  "synthetic_data": true
+  "synthetic_data": true,
+  "real_data_benchmark": {
+    "note": "Deployed artifact above is trained on synthetic data only. Same model family/methodology separately benchmarked on real public data; see reports/REAL_DATA_BENCHMARK.md",
+    "dataset": "ULB Credit Card Fraud (OpenML 1597), 284807 real European transactions, Sep 2013, 492 fraud",
+    "test_n": 56962,
+    "test_fraud": 75,
+    "logistic_regression_test_pr_auc": 0.747,
+    "hist_gradient_boosting_test_pr_auc": 0.752,
+    "results_file": "reports/real_data_benchmark.json"
+  }
 }
