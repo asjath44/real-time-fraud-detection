@@ -1,0 +1,289 @@
+{
+  "n_transactions": 16000,
+  "alerts_review_or_block": 123,
+  "true_positives": 94,
+  "false_positives": 29,
+  "false_negatives": 5,
+  "true_negatives": 15872,
+  "precision": 0.7642276422764228,
+  "recall": 0.9494949494949495,
+  "elapsed_seconds": 83.59122598499971,
+  "throughput_tps": 191.4076484877871,
+  "sample_alerts": [
+    {
+      "transaction_id": "txn_064633",
+      "timestamp": "2026-03-14 16:38:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 0.99,
+      "decision": "block",
+      "risk_score": 0.997511,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device"
+      ]
+    },
+    {
+      "transaction_id": "txn_064635",
+      "timestamp": "2026-03-14 16:39:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 0.73,
+      "decision": "block",
+      "risk_score": 0.99911,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device"
+      ]
+    },
+    {
+      "transaction_id": "txn_064638",
+      "timestamp": "2026-03-14 16:44:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 8.42,
+      "decision": "block",
+      "risk_score": 0.999121,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "amount is 9.8x the account's recent median"
+      ]
+    },
+    {
+      "transaction_id": "txn_064639",
+      "timestamp": "2026-03-14 16:44:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 8.72,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "amount is 8.8x the account's recent median",
+        "velocity: 3 transactions in the last hour"
+      ]
+    },
+    {
+      "transaction_id": "txn_064640",
+      "timestamp": "2026-03-14 16:44:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 5.32,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 4 transactions in the last hour"
+      ]
+    },
+    {
+      "transaction_id": "txn_064642",
+      "timestamp": "2026-03-14 16:46:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 3.45,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 5 transactions in the last hour",
+        "repeated micro-amounts (possible card testing)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064651",
+      "timestamp": "2026-03-14 16:53:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 2.4,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 6 transactions in the last hour",
+        "repeated micro-amounts (possible card testing)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064658",
+      "timestamp": "2026-03-14 16:59:07+00:00",
+      "account_id": "acct_01874",
+      "amount": 7.31,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 7 transactions in the last hour"
+      ]
+    },
+    {
+      "transaction_id": "txn_064735",
+      "timestamp": "2026-03-14 18:37:31+00:00",
+      "account_id": "acct_02464",
+      "amount": 46.74,
+      "decision": "review",
+      "risk_score": 0.836581,
+      "was_fraud": true,
+      "risk_factors": [
+        "unrecognised device"
+      ]
+    },
+    {
+      "transaction_id": "txn_064791",
+      "timestamp": "2026-03-14 19:35:31+00:00",
+      "account_id": "acct_02464",
+      "amount": 68.23,
+      "decision": "review",
+      "risk_score": 0.734351,
+      "was_fraud": true,
+      "risk_factors": [
+        "high-risk merchant category (crypto)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064891",
+      "timestamp": "2026-03-14 21:23:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 6.98,
+      "decision": "block",
+      "risk_score": 0.996574,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device"
+      ]
+    },
+    {
+      "transaction_id": "txn_064893",
+      "timestamp": "2026-03-14 21:25:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 4.98,
+      "decision": "block",
+      "risk_score": 0.999149,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device"
+      ]
+    },
+    {
+      "transaction_id": "txn_064894",
+      "timestamp": "2026-03-14 21:26:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 1.84,
+      "decision": "block",
+      "risk_score": 0.999222,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "repeated micro-amounts (possible card testing)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064897",
+      "timestamp": "2026-03-14 21:31:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 1.22,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 3 transactions in the last hour",
+        "repeated micro-amounts (possible card testing)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064899",
+      "timestamp": "2026-03-14 21:32:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 3.96,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 4 transactions in the last hour",
+        "high-risk merchant category (gift_cards)",
+        "repeated micro-amounts (possible card testing)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064900",
+      "timestamp": "2026-03-14 21:35:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 1.91,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 5 transactions in the last hour",
+        "high-risk merchant category (gift_cards)",
+        "repeated micro-amounts (possible card testing)"
+      ]
+    },
+    {
+      "transaction_id": "txn_064902",
+      "timestamp": "2026-03-14 21:38:24+00:00",
+      "account_id": "acct_00424",
+      "amount": 8.09,
+      "decision": "block",
+      "risk_score": 0.999242,
+      "was_fraud": true,
+      "risk_factors": [
+        "transaction country differs from account home country",
+        "unrecognised device",
+        "velocity: 6 transactions in the last hour",
+        "high-risk merchant category (gift_cards)"
+      ]
+    },
+    {
+      "transaction_id": "txn_065176",
+      "timestamp": "2026-03-15 11:05:38+00:00",
+      "account_id": "acct_01578",
+      "amount": 4.63,
+      "decision": "review",
+      "risk_score": 0.773468,
+      "was_fraud": false,
+      "risk_factors": [
+        "unrecognised device"
+      ]
+    },
+    {
+      "transaction_id": "txn_065607",
+      "timestamp": "2026-03-15 19:20:29+00:00",
+      "account_id": "acct_01928",
+      "amount": 157.98,
+      "decision": "block",
+      "risk_score": 0.917187,
+      "was_fraud": false,
+      "risk_factors": [
+        "high-risk merchant category (cash_advance)"
+      ]
+    },
+    {
+      "transaction_id": "txn_065636",
+      "timestamp": "2026-03-15 19:43:49+00:00",
+      "account_id": "acct_01928",
+      "amount": 86.05,
+      "decision": "block",
+      "risk_score": 0.958085,
+      "was_fraud": false,
+      "risk_factors": [
+        "transaction country differs from account home country"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "data": {
+    "synthetic": true,
+    "seed": 42,
+    "n_total": 80000,
+    "fraud_rate": 0.008,
+    "split": "time-based 60/20/20",
+    "n_train": 48000,
+    "n_validation": 16000,
+    "n_test": 16000
+  },
+  "model_comparison_validation": {
+    "logistic_regression": {
+      "validation_pr_auc": 0.8741018464976582,
+      "validation_roc_auc": 0.9898691165366222
+    },
+    "hist_gradient_boosting": {
+      "validation_pr_auc": 0.9192301829369932,
+      "validation_roc_auc": 0.9842405566276067
+    }
+  },
+  "selected_model": "hist_gradient_boosting",
+  "thresholds": {
+    "review": 0.44555555555555554,
+    "block": 0.8367895030709102,
+    "chosen_on": "validation business cost (FN=amount, FP=$8)"
+  },
+  "test_metrics": {
+    "n": 16000,
+    "n_fraud": 99,
+    "prevalence": 0.0061875,
+    "pr_auc": 0.9623895113190487,
+    "roc_auc": 0.9983502721066396,
+    "threshold": 0.44555555555555554,
+    "precision": 0.7661290322580645,
+    "recall": 0.9595959595959596,
+    "f1": 0.852017937219731,
+    "false_positive_rate": 0.0018237846676309665,
+    "alert_rate": 0.00775,
+    "confusion_matrix": {
+      "tn": 15872,
+      "fp": 29,
+      "fn": 4,
+      "tp": 95
+    },
+    "system_cost_usd": 1423.15,
+    "approve_all_cost_usd": 2908.29,
+    "cost_saved_usd": 1485.1399999999999,
+    "cost_saved_pct": 51.06574653834384
+  },
+  "permutation_importance": [
+    {
+      "feature": "device_mismatch",
+      "importance": 0.36362576228145294
+    },
+    {
+      "feature": "amount",
+      "importance": 0.22229088898483315
+    },
+    {
+      "feature": "merchant_risk",
+      "importance": 0.15568305385629466
+    },
+    {
+      "feature": "channel",
+      "importance": 0.1327916566617572
+    },
+    {
+      "feature": "country_mismatch",
+      "importance": 0.07376368401951257
+    },
+    {
+      "feature": "txn_count_1h",
+      "importance": 0.04637156924433442
+    },
+    {
+      "feature": "hours_since_last",
+      "importance": 0.025875704563139517
+    },
+    {
+      "feature": "amount_ratio_to_median",
+      "importance": 0.01840097830675051
+    },
+    {
+      "feature": "is_night",
+      "importance": 0.017019795530079485
+    },
+    {
+      "feature": "account_age_days",
+      "importance": 0.011485654999406089
+    },
+    {
+      "feature": "amount_sum_24h",
+      "importance": 0.0069992517171864055
+    },
+    {
+      "feature": "txn_count_24h",
+      "importance": 0.006496907442490689
+    },
+    {
+      "feature": "merchant_category",
+      "importance": 0.005215624491344384
+    },
+    {
+      "feature": "hour",
+      "importance": 0.003736670271703768
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0024738804758247155
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0
+    },
+    {
+      "feature": "log_amount_sum_24h",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_small_amount",
+      "importance": 0.0
+    }
+  ],
+  "latency": {
+    "n": 300,
+    "mean_ms": 5.311422736679863,
+    "p50_ms": 1.7620744999931048,
+    "p95_ms": 65.52034635012662,
+    "throughput_tps_single_thread": 188.27347201987047
+  }
+}
