@@ -1,11 +1,7 @@
 # 🛡️ Real-Time Fraud Detection System
 
-**Project 3 of 10** in a real-world AI/ML portfolio series for AI/ML Engineer
-intern/fresher roles at top companies.
-
 Scores payment transactions in real time and returns an **approve / review /
-block** decision with plain-English risk factors. Built the way a production
-fraud system is built: causal (point-in-time) velocity features, time-based
+block** decision with plain-English risk factors. The prototype uses causal (point-in-time) velocity features, time-based
 validation, class-imbalance handling, a **business-cost-chosen threshold**
 (not 0.5), streaming replay, and measured latency. Runs **fully offline, no
 API key**.
@@ -209,6 +205,18 @@ Held-out test period (n=56,962, fraud=75, prevalence 0.132%):
 |---|---|---|---|---|---|---|---|
 | Logistic Regression | 0.747 | 0.982 | 0.504 | 0.800 | 0.619 | 0.104% | TP 60 · FP 59 · FN 15 · TN 56,828 |
 | HistGradientBoosting | 0.752 | 0.954 | 0.846 | 0.733 | 0.786 | 0.018% | TP 55 · FP 10 · FN 20 · TN 56,877 |
+
+### What the benchmark changed about the model choice
+
+The more complex model did not win on every measure. On the validation period, logistic regression had a small PR-AUC lead (0.756 vs. 0.754). On the held-out test period, gradient boosting produced fewer false alerts, but missed more fraud. Each `#` below represents approximately five transactions.
+
+```text
+                                False alerts              Missed fraud
+Logistic regression             59  ############          15  ###
+Gradient boosting               10  ##                    20  ####
+```
+
+With a constrained review team, I'd start by evaluating gradient boosting: it produced 49 fewer false alerts in this test, at the cost of 5 more missed fraud cases. If missing fraud is more expensive, I would keep logistic regression as a baseline and compare both at the same review capacity before choosing. Only 75 cases in the test period were fraudulent, so these counts inform the next test rather than prove a universal winner.
 
 **Synthetic vs real, honestly:** synthetic test PR-AUC was 0.962 at 0.62%
 prevalence; real test PR-AUC is ~0.75 at 0.13% prevalence. That drop is
