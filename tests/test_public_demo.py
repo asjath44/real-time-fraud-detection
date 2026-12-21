@@ -1,4 +1,4 @@
-"""Smoke-test the fixed-example portfolio app with Streamlit's test runner."""
+"""Regression tests for decisions, history, and public explanations."""
 from pathlib import Path
 
 import pytest
@@ -7,19 +7,34 @@ from streamlit.testing.v1 import AppTest
 APP = Path(__file__).resolve().parents[1] / "app" / "public_demo.py"
 
 
-@pytest.mark.parametrize("label,n", [
-    ("Normal payment", 1),
-    ("Possible account takeover", 2),
-    ("Possible card testing", 5),
-])
-def test_public_walkthrough_renders_an_example(label, n):
+def run_example(label):
     app = AppTest.from_file(str(APP)).run(timeout=20)
-    button = next(btn for btn in app.button if btn.label == label)
-    button.click().run(timeout=20)
+    next(button for button in app.button if button.label == label).click().run(timeout=20)
     assert not app.exception
     assert not app.error
     assert len(app.table) == 1
-    rows = app.table[0].value
-    assert len(rows) == n
-    assert list(rows.columns) == ["Example event", "Model decision"]
-    assert set(rows["Model decision"]) <= {"Approve", "Review", "Block"}
+    return app, app.table[0].value
+
+
+@pytest.mark.parametrize(
+    ("label", "decisions", "expected_signal"),
+    [
+        ("Normal payment", ["Approve"], "No rule-based flags"),
+        ("Possible account takeover", ["Approve", "Block"], "Unrecognized device"),
+    ],
+)
+def test_public_walkthrough_expected_decisions(label, decisions, expected_signal):
+    app, rows = run_example(label)
+    assert list(rows.columns) == ["Event", "Decision"]
+    assert rows["Decision"].tolist() == decisions
+    assert any(expected_signal in item.value for item in app.markdown)
+    assert any("not proof of what caused" in item.value for item in app.caption)
+
+
+def test_card_testing_accumulated_history_is_the_only_difference():
+    app, rows = run_example("Possible card testing")
+    assert list(rows.columns) == ["Event", "With history", "In isolation"]
+    assert rows["With history"].tolist() == ["Approve", "Approve", "Approve", "Block", "Block"]
+    assert rows["In isolation"].tolist() == ["Approve"] * 5
+    assert any("Event 4:" in item.value and "Recent repeated activity" in item.value for item in app.markdown)
+    assert not any("Event 1:" in item.value and "Recent repeated activity" in item.value for item in app.markdown)
