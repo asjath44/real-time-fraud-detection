@@ -10,13 +10,22 @@ validation, class-imbalance handling, a **business-cost-chosen threshold**
 (not 0.5), streaming replay, and measured latency. Runs **fully offline, no
 API key**.
 
-> ⚠️ **The deployed demo system uses synthetic data** (seed 42, generated
+> ⚠️ **The local streaming demo uses synthetic data** (seed 42, generated
 > by the included code). Its metrics validate the pipeline and methodology,
 > not production performance. The same model family and methodology are
 > also benchmarked on **real public fraud data** (ULB Credit Card Fraud,
 > 284,807 transactions) — see
 > [Real-data benchmark](#-real-data-benchmark-ulb-credit-card-fraud) and
 > [Limitations](#-limitations).
+
+## Try the demo and compare it with the public benchmark
+
+```bash
+pip install -r requirements-dev.txt
+PYTHONPATH=src python scripts/demo.py
+```
+
+The local demo uses synthetic transactions. In a **separate** benchmark on held-out ULB card transactions, the README reports **0.752 PR-AUC** for gradient boosting. The public dataset does not include the customer/device history used by the synthetic pipeline, so the two results are not interchangeable.
 
 ![Architecture](reports/figures/architecture.svg)
 
