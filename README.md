@@ -16,6 +16,8 @@ API key**.
 
 ## Try the demo and compare it with the public benchmark
 
+**[Open the live walkthrough](https://asjath44-fraud-walkthrough.streamlit.app/)** · Three fixed, fictional scenarios. For the real-data results, see the benchmark section below.
+
 For a guided walkthrough with three fixed synthetic examples:
 
 ```bash
