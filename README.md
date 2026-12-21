@@ -25,7 +25,11 @@ pip install -r app/requirements.txt
 streamlit run app/public_demo.py
 ```
 
-Choose **Normal payment**, **Possible account takeover**, or **Possible card testing**. The walkthrough accepts no real payments or custom transaction inputs. The results below come from a separate evaluation; the walkthrough does not score the public benchmark dataset.
+Choose **Normal payment**, **Possible account takeover**, or **Possible card testing**. The walkthrough accepts no real payments or custom transaction inputs.
+
+**What the card-testing example isolates:** the same set of fictional events is scored with and without prior history. Each is approved in isolation; the last two are blocked in sequence. In the original preset, the first event blocked even with no prior activity, and scoring events independently did not change the decisions. That preset did not demonstrate that history changed the outcome. The new demo lists observed rule-based flags separately from the decisions; they are not model attributions.
+
+ The results below come from a separate evaluation; the walkthrough does not score the public benchmark dataset.
 
 To run the original command-line replay:
 
