@@ -16,6 +16,17 @@ API key**.
 
 ## Try the demo and compare it with the public benchmark
 
+For a guided walkthrough with three fixed synthetic examples:
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/public_demo.py
+```
+
+Choose **Normal payment**, **Possible account takeover**, or **Possible card testing**. The walkthrough accepts no real payments or custom transaction inputs. The results below come from a separate evaluation; the walkthrough does not score the public benchmark dataset.
+
+To run the original command-line replay:
+
 ```bash
 pip install -r requirements-dev.txt
 PYTHONPATH=src python scripts/demo.py
