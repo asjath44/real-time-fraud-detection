@@ -1,0 +1,140 @@
+{
+  "dataset": "https://www.openml.org/d/1597",
+  "scikit_learn": "1.10.0",
+  "policy": "Retrospective per-window ranking; stable ties; no threshold tuning",
+  "training_rows": 170884,
+  "validation_rows_not_used_for_fitting_or_tuning": 56961,
+  "holdout_rows": 56962,
+  "holdout_positives": 75,
+  "capacities_per_window": [
+    25,
+    50,
+    100
+  ],
+  "windows": {
+    "early": {
+      "rows": 28481,
+      "positives": 53,
+      "time_range_seconds": [
+        145248,
+        157640
+      ],
+      "models": {
+        "logistic_regression": [
+          {
+            "reviewed": 25,
+            "fraud_detected": 25,
+            "false_alarms": 0,
+            "fraud_missed": 28,
+            "precision": 1,
+            "recall": 0.4716981132075472
+          },
+          {
+            "reviewed": 50,
+            "fraud_detected": 41,
+            "false_alarms": 9,
+            "fraud_missed": 12,
+            "precision": 0.82,
+            "recall": 0.7735849056603774
+          },
+          {
+            "reviewed": 100,
+            "fraud_detected": 46,
+            "false_alarms": 54,
+            "fraud_missed": 7,
+            "precision": 0.46,
+            "recall": 0.8679245283018868
+          }
+        ],
+        "hist_gradient_boosting": [
+          {
+            "reviewed": 25,
+            "fraud_detected": 25,
+            "false_alarms": 0,
+            "fraud_missed": 28,
+            "precision": 1,
+            "recall": 0.4716981132075472
+          },
+          {
+            "reviewed": 50,
+            "fraud_detected": 40,
+            "false_alarms": 10,
+            "fraud_missed": 13,
+            "precision": 0.8,
+            "recall": 0.7547169811320755
+          },
+          {
+            "reviewed": 100,
+            "fraud_detected": 43,
+            "false_alarms": 57,
+            "fraud_missed": 10,
+            "precision": 0.43,
+            "recall": 0.8113207547169812
+          }
+        ]
+      }
+    },
+    "late": {
+      "rows": 28481,
+      "positives": 22,
+      "time_range_seconds": [
+        157641,
+        172792
+      ],
+      "models": {
+        "logistic_regression": [
+          {
+            "reviewed": 25,
+            "fraud_detected": 14,
+            "false_alarms": 11,
+            "fraud_missed": 8,
+            "precision": 0.56,
+            "recall": 0.6363636363636364
+          },
+          {
+            "reviewed": 50,
+            "fraud_detected": 16,
+            "false_alarms": 34,
+            "fraud_missed": 6,
+            "precision": 0.32,
+            "recall": 0.7272727272727273
+          },
+          {
+            "reviewed": 100,
+            "fraud_detected": 17,
+            "false_alarms": 83,
+            "fraud_missed": 5,
+            "precision": 0.17,
+            "recall": 0.7727272727272727
+          }
+        ],
+        "hist_gradient_boosting": [
+          {
+            "reviewed": 25,
+            "fraud_detected": 16,
+            "false_alarms": 9,
+            "fraud_missed": 6,
+            "precision": 0.64,
+            "recall": 0.7272727272727273
+          },
+          {
+            "reviewed": 50,
+            "fraud_detected": 16,
+            "false_alarms": 34,
+            "fraud_missed": 6,
+            "precision": 0.32,
+            "recall": 0.7272727272727273
+          },
+          {
+            "reviewed": 100,
+            "fraud_detected": 16,
+            "false_alarms": 84,
+            "fraud_missed": 6,
+            "precision": 0.16,
+            "recall": 0.7272727272727273
+          }
+        ]
+      }
+    }
+  }
+}

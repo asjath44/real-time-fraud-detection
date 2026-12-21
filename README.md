@@ -223,6 +223,8 @@ Held-out test period (n=56,962, fraud=75, prevalence 0.132%):
 | Logistic Regression | 0.747 | 0.982 | 0.504 | 0.800 | 0.619 | 0.104% | TP 60 · FP 59 · FN 15 · TN 56,828 |
 | HistGradientBoosting | 0.752 | 0.954 | 0.846 | 0.733 | 0.786 | 0.018% | TP 55 · FP 10 · FN 20 · TN 56,877 |
 
+**[New: compare the models at the same review capacity](reports/REVIEW_CAPACITY.md).** The preferred model changed with the budget; the held-out data is too short to infer a daily policy.
+
 ### What the benchmark changed about the model choice
 
 The more complex model did not win on every measure. On the validation period, logistic regression had a small PR-AUC lead (0.756 vs. 0.754). On the held-out test period, gradient boosting produced fewer false alerts, but missed more fraud. Each `#` below represents approximately five transactions.
