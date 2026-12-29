@@ -36,11 +36,17 @@ def health():
 
 @app.post("/score")
 def score(txn: Transaction):
-    return scorer().score(txn.model_dump(), update_history=True)
+    try:
+        return scorer().score(txn.model_dump(), update_history=True)
+    except ValueError as exc:  # unknown category/channel, bad timestamp...
+        raise HTTPException(422, str(exc))
 
 @app.post("/score/batch")
 def score_batch(txns: list[Transaction]):
-    return {"results": scorer().score_batch([t.model_dump() for t in txns])}
+    try:
+        return {"results": scorer().score_batch([t.model_dump() for t in txns])}
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
 
 @app.get("/model/info")
 def model_info():

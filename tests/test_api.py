@@ -26,3 +26,11 @@ def test_model_info_and_metrics():
 def test_invalid_amount_rejected():
     bad = dict(NORMAL, amount=-5)
     assert client.post("/score", json=bad).status_code == 422
+
+def test_unknown_merchant_and_bad_timestamp_rejected_422():
+    assert client.post(
+        "/score", json=dict(NORMAL, merchant_category="nope")
+    ).status_code == 422
+    assert client.post(
+        "/score", json=dict(NORMAL, timestamp="not-a-time")
+    ).status_code == 422

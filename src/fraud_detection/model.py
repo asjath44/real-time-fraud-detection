@@ -82,14 +82,25 @@ def choose_threshold(y: np.ndarray, amounts: np.ndarray,
     return best_t, curve
 
 
+# Sentinel above the maximum possible score: auto-block disabled.
+# JSON-serialisable (unlike inf) and unambiguous in the model card/API.
+BLOCK_THRESHOLD_DISABLED = 1.01
+
+
 def choose_block_threshold(y: np.ndarray, scores: np.ndarray,
                            review_t: float) -> float:
-    """Lowest threshold above review_t with validation precision >= 0.90."""
+    """Lowest threshold above review_t with validation precision >= 0.90.
+
+    If no threshold meets the criterion (too few flagged, or precision
+    never reaches 0.90), auto-block is disabled rather than falling
+    back to an unevidenced cut-off such as 0.95: flagged transactions
+    then go to human review instead of being blocked on a guess.
+    """
     for t in np.linspace(max(review_t, 0.05), 0.99, 200):
         flagged = scores >= t
         if flagged.sum() >= 10 and y[flagged].mean() >= 0.90:
             return float(t)
-    return max(0.95, review_t)
+    return BLOCK_THRESHOLD_DISABLED
 
 
 def metrics_at(y: np.ndarray, amounts: np.ndarray, scores: np.ndarray,

@@ -22,7 +22,29 @@ def test_metrics_at_perfect():
 def test_training_smoke_and_selection(trained):
     r = trained["results"]
     assert r["selected_model"] in r["model_comparison_validation"]
-    assert 0 < r["thresholds"]["review"] <= r["thresholds"]["block"] <= 1
+    # block may be the >1 "auto-block disabled" sentinel (see
+    # test_block_threshold_fallback_disables_auto_block)
+    assert 0 < r["thresholds"]["review"] <= r["thresholds"]["block"]
     tm = r["test_metrics"]
     assert tm["n"] > 0 and 0 <= tm["pr_auc"] <= 1
     assert tm["confusion_matrix"]["tp"] + tm["confusion_matrix"]["fn"] == tm["n_fraud"]
+
+def test_block_threshold_fallback_disables_auto_block():
+    from fraud_detection.model import (BLOCK_THRESHOLD_DISABLED,
+                                       choose_block_threshold)
+    # Precision never reaches 0.90 -> no unevidenced 0.95-style fallback.
+    y = np.array([1, 0] * 50)
+    scores = np.linspace(0.99, 0.01, 100)
+    assert choose_block_threshold(y, scores, 0.4) == BLOCK_THRESHOLD_DISABLED
+    # Too few flagged at any threshold -> also disabled.
+    y2 = np.array([1] * 5 + [0] * 95)
+    scores2 = np.array([0.99] * 5 + [0.01] * 95)
+    assert choose_block_threshold(y2, scores2, 0.4) == BLOCK_THRESHOLD_DISABLED
+    assert BLOCK_THRESHOLD_DISABLED > 1.0  # no score can reach it
+
+def test_block_threshold_returns_evidenced_cutoff():
+    from fraud_detection.model import choose_block_threshold
+    y = np.array([1] * 50 + [0] * 50)
+    scores = np.array([0.95] * 50 + [0.10] * 50)
+    t = choose_block_threshold(y, scores, 0.4)
+    assert 0.4 <= t <= 0.95

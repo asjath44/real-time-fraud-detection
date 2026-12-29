@@ -1,44 +1,22 @@
 # 🛡️ Real-Time Fraud Detection System
 
+**Project 3 of 10** in a real-world AI/ML portfolio series for AI/ML Engineer
+intern/fresher roles at top companies.
+
 Scores payment transactions in real time and returns an **approve / review /
-block** decision with plain-English risk factors. The prototype uses causal (point-in-time) velocity features, time-based
+block** decision with plain-English risk factors. Built the way a production
+fraud system is built: causal (point-in-time) velocity features, time-based
 validation, class-imbalance handling, a **business-cost-chosen threshold**
 (not 0.5), streaming replay, and measured latency. Runs **fully offline, no
 API key**.
 
-> ⚠️ **The local streaming demo uses synthetic data** (seed 42, generated
+> ⚠️ **The deployed demo system uses synthetic data** (seed 42, generated
 > by the included code). Its metrics validate the pipeline and methodology,
 > not production performance. The same model family and methodology are
 > also benchmarked on **real public fraud data** (ULB Credit Card Fraud,
 > 284,807 transactions) — see
 > [Real-data benchmark](#-real-data-benchmark-ulb-credit-card-fraud) and
 > [Limitations](#-limitations).
-
-## Try the demo and compare it with the public benchmark
-
-**[Open the live walkthrough](https://asjath44-fraud-walkthrough.streamlit.app/)** · Three fixed, fictional scenarios. For the real-data results, see the benchmark section below.
-
-For a guided walkthrough with three fixed synthetic examples:
-
-```bash
-pip install -r app/requirements.txt
-streamlit run app/public_demo.py
-```
-
-Choose **Normal payment**, **Possible account takeover**, or **Possible card testing**. The walkthrough accepts no real payments or custom transaction inputs.
-
-**What the card-testing example isolates:** the same set of fictional events is scored with and without prior history. Each is approved in isolation; the last two are blocked in sequence. In the original preset, the first event blocked even with no prior activity, and scoring events independently did not change the decisions. That preset did not demonstrate that history changed the outcome. The new demo lists observed rule-based flags separately from the decisions; they are not model attributions.
-
- The results below come from a separate evaluation; the walkthrough does not score the public benchmark dataset.
-
-To run the original command-line replay:
-
-```bash
-pip install -r requirements-dev.txt
-PYTHONPATH=src python scripts/demo.py
-```
-
-The local demo uses synthetic transactions. In a **separate** benchmark on held-out ULB card transactions, the README reports **0.752 PR-AUC** for gradient boosting. The public dataset does not include the customer/device history used by the synthetic pipeline, so the two results are not interchangeable.
 
 ![Architecture](reports/figures/architecture.svg)
 
@@ -78,7 +56,11 @@ reality check, not regional validation.
 - 💸 **Cost-based thresholding** — review threshold chosen on validation by
   minimising business cost (missed fraud = transaction amount, false alarm
   = $8 review cost); block threshold = lowest score with ≥90% validation
-  precision
+  precision — if no threshold meets that criterion, auto-block is
+  disabled (threshold > 1) and flagged transactions go to review instead
+  of being blocked on an unevidenced cut-off. Malformed transactions are
+  rejected before they can touch per-account velocity history, and
+  history is recorded only after a successful prediction
 - 🌊 **Streaming simulation** — replays transactions in timestamp order with
   per-account state, emitting alerts as a live system would
 - 🔍 **Explainable** — permutation importance globally; per-transaction
@@ -223,20 +205,6 @@ Held-out test period (n=56,962, fraud=75, prevalence 0.132%):
 | Logistic Regression | 0.747 | 0.982 | 0.504 | 0.800 | 0.619 | 0.104% | TP 60 · FP 59 · FN 15 · TN 56,828 |
 | HistGradientBoosting | 0.752 | 0.954 | 0.846 | 0.733 | 0.786 | 0.018% | TP 55 · FP 10 · FN 20 · TN 56,877 |
 
-**[New: compare the models at the same review capacity](reports/REVIEW_CAPACITY.md).** The preferred model changed with the budget; the held-out data is too short to infer a daily policy.
-
-### What the benchmark changed about the model choice
-
-The more complex model did not win on every measure. On the validation period, logistic regression had a small PR-AUC lead (0.756 vs. 0.754). On the held-out test period, gradient boosting produced fewer false alerts, but missed more fraud. Each `#` below represents approximately five transactions.
-
-```text
-                                False alerts              Missed fraud
-Logistic regression             59  ############          15  ###
-Gradient boosting               10  ##                    20  ####
-```
-
-With a constrained review team, I'd start by evaluating gradient boosting: it produced 49 fewer false alerts in this test, at the cost of 5 more missed fraud cases. If missing fraud is more expensive, I would keep logistic regression as a baseline and compare both at the same review capacity before choosing. Only 75 cases in the test period were fraudulent, so these counts inform the next test rather than prove a universal winner.
-
 **Synthetic vs real, honestly:** synthetic test PR-AUC was 0.962 at 0.62%
 prevalence; real test PR-AUC is ~0.75 at 0.13% prevalence. That drop is
 expected — real fraud is messier, prevalence is ~5× lower (which mechanically
@@ -276,7 +244,7 @@ eval/                  measured results + curves (JSON/CSV)
 models/                trained artifact + model card
 reports/               REPORT.md · PDF · figures (PNG+SVG) · generators ·
                        REAL_DATA_BENCHMARK.md + real_data_benchmark.json
-tests/                 27 pytest tests
+tests/                 37 pytest tests
 storage/               generated/downloaded data (gitignored)
 ```
 

@@ -7,6 +7,7 @@ eval/results.json.
 """
 from __future__ import annotations
 
+import math
 import time
 
 import joblib
@@ -15,7 +16,7 @@ import pandas as pd
 
 from .config import MODEL_PATH
 from .features import (CATEGORICAL_FEATURES, FEATURES, NUMERIC_FEATURES,
-                       AccountHistory, make_feature_row)
+                       AccountHistory, make_feature_row, validate_txn)
 
 DEFAULT_HISTORY = {"txn_count_1h": 0, "txn_count_24h": 0,
                    "amount_sum_24h": 0.0, "hours_since_last": 720.0,
@@ -50,6 +51,16 @@ def risk_factors(row: dict) -> list[str]:
 
 class FraudScorer:
     def __init__(self, model, review_threshold: float, block_threshold: float):
+        # block_threshold may exceed 1.0: that is the explicit
+        # "auto-block disabled" sentinel from choose_block_threshold
+        # when no threshold met the validation-precision criterion.
+        if not (math.isfinite(review_threshold)
+                and math.isfinite(block_threshold)
+                and 0.0 <= review_threshold <= 1.0
+                and block_threshold >= review_threshold):
+            raise ValueError(
+                f"invalid thresholds: review={review_threshold!r} "
+                f"block={block_threshold!r}")
         self.model = model
         self.review_threshold = review_threshold
         self.block_threshold = block_threshold
@@ -76,13 +87,17 @@ class FraudScorer:
 
     def score(self, txn: dict, history_stats: dict | None = None,
               update_history: bool = False) -> dict:
-        ts = pd.Timestamp(txn["timestamp"])
-        if history_stats is None:
-            hist = self.histories.setdefault(txn.get("account_id", "unknown"),
-                                             AccountHistory())
-            history_stats = hist.stats(ts, float(txn["amount"]))
-            if update_history:
-                hist.add(ts, float(txn["amount"]))
+        # Validate BEFORE reading or writing any account history, so a
+        # malformed transaction can never corrupt velocity state.
+        ts, amount = validate_txn(txn)
+        account_id = txn.get("account_id") or "unknown"
+        caller_supplied_stats = history_stats is not None
+        hist = self.histories.get(account_id)
+        if not caller_supplied_stats:
+            history_stats = (hist.stats(ts, amount) if hist is not None
+                             else AccountHistory().stats(ts, amount))
+        # make_feature_row re-validates txn + history_stats (finite,
+        # non-negative), so NaN stats cannot slip through as "approve".
         row = make_feature_row(txn, history_stats)
         start = time.perf_counter()
         if self._fast is not None:
@@ -96,6 +111,14 @@ class FraudScorer:
             X = pd.DataFrame([row], columns=FEATURES)
             score = float(self.model.predict_proba(X)[0, 1])
         latency_ms = (time.perf_counter() - start) * 1000
+        if not math.isfinite(score) or not 0.0 <= score <= 1.0:
+            raise ValueError(f"model returned invalid score {score!r}")
+        # Record history only after a successful prediction. (When the
+        # caller supplies history_stats they own the state, so — as
+        # before — update_history is not applied in that case.)
+        if update_history and not caller_supplied_stats:
+            self.histories.setdefault(account_id, AccountHistory()).add(
+                ts, amount)
         decision = ("block" if score >= self.block_threshold else
                     "review" if score >= self.review_threshold else "approve")
         return {
