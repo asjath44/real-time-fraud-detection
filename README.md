@@ -18,6 +18,8 @@ API key**.
 > [Real-data benchmark](#-real-data-benchmark-ulb-credit-card-fraud) and
 > [Limitations](#-limitations).
 
+**[Open the live walkthrough](https://asjath44-fraud-walkthrough.streamlit.app/)** · Three fixed, fictional scenarios. For the real-data results, see the benchmark section below.
+
 ![Architecture](reports/figures/architecture.svg)
 
 ## 🌏 Regional real-world use cases
