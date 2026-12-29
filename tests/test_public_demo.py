@@ -34,7 +34,14 @@ def test_public_walkthrough_expected_decisions(label, decisions, expected_signal
 def test_card_testing_accumulated_history_is_the_only_difference():
     app, rows = run_example("Possible card testing")
     assert list(rows.columns) == ["Event", "With history", "In isolation"]
-    assert rows["With history"].tolist() == ["Approve", "Approve", "Approve", "Block", "Block"]
+    # History escalates the burst: first three approve, then review/block.
+    # Event 4 is Block with the committed model and Review after CI
+    # retrains on freshly generated synthetic data (thresholds differ
+    # slightly), so assert the escalation, not one exact label.
+    with_history = rows["With history"].tolist()
+    assert with_history[:3] == ["Approve", "Approve", "Approve"]
+    assert with_history[3] in {"Review", "Block"}
+    assert with_history[4] == "Block"
     assert rows["In isolation"].tolist() == ["Approve"] * 5
     assert any("Event 4:" in item.value and "Recent repeated activity" in item.value for item in app.markdown)
     assert not any("Event 1:" in item.value and "Recent repeated activity" in item.value for item in app.markdown)
